@@ -1,3 +1,7 @@
 # Acceso al panel de Gestión de talles (módulo independiente en talles.pamperocordoba.com)
-/admin/talles   https://talles.pamperocordoba.com/admin/talles  302
-/admin/talles/  https://talles.pamperocordoba.com/admin/talles  302
+/admin          https://talles.pamperocordoba.com/admin/talles  302
+/admin/         https://talles.pamperocordoba.com/admin/talles  302
+/admin/*        https://talles.pamperocordoba.com/admin/talles  302
+/Admin          https://talles.pamperocordoba.com/admin/talles  302
+/Admin/*        https://talles.pamperocordoba.com/admin/talles  302
+/ADMIN/*        https://talles.pamperocordoba.com/admin/talles  302
