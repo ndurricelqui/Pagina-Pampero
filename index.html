@@ -238,36 +238,83 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 1px; background: var(--border);
     }
+    /* Banner Instagram: portada de temporada con el llamado centrado encima de la foto */
     .instagram-banner {
-      margin-top: 2.5rem;
-      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
-      padding: 2.5rem 2rem;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 1.5rem;
+      position: relative;
+      margin-top: 1rem;
+      display: block;
       border-radius: 2px;
+      overflow: hidden;
+      color: #fff;
     }
-    .instagram-banner__text { color: #fff; }
-    .instagram-banner__text p {
-      font-size: .8rem; font-weight: 700; letter-spacing: .12em;
-      text-transform: uppercase; opacity: .85; margin-bottom: .4rem;
+    .instagram-banner picture { display: block; overflow: hidden; }
+    .instagram-banner__img {
+      display: block; width: 100%; height: auto;
+      transition: transform .5s ease;
     }
-    .instagram-banner__text h3 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 900; font-size: clamp(1.3rem, 6vw, 1.75rem);
-      overflow-wrap: anywhere;
-      text-transform: uppercase; line-height: 1;
+    .instagram-banner:hover .instagram-banner__img { transform: scale(1.02); }
+    .instagram-banner:focus-visible { outline: 3px solid #f5c400; outline-offset: 3px; }
+    /* Sombra suave abajo a la izquierda (sin recuadro) para que el texto se lea */
+    .instagram-banner::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 40% 45% at 14% 90%, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 100%),
+        linear-gradient(to top, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%);
     }
-    .instagram-banner__text span {
-      font-size: .9rem; opacity: .9; font-weight: 300; display: block; margin-top: .4rem;
+    /* Escritorio: fila compacta pegada al borde inferior izquierdo (alineada con el logo), bien separada del logo y de la frase de la portada.
+       Texto (frase + usuario) a la izquierda del botón.
+       Los tamaños escalan con el ancho del banner (cqw) para que entre en tablets. */
+    .instagram-banner { container-type: inline-size; }
+    .instagram-banner__bar {
+      position: absolute; z-index: 1;
+      left: 6.5%; bottom: 6%;
+      display: grid;
+      grid-template-columns: auto auto;
+      grid-template-areas: "title cta" "user cta";
+      align-items: center; justify-items: start;
+      column-gap: clamp(.9rem, 1.8cqw, 1.5rem); row-gap: .3rem;
+      text-align: left;
+      text-shadow: 0 1px 2px rgba(0,0,0,.6), 0 2px 14px rgba(0,0,0,.45);
     }
-    .instagram-banner__cta {
-      display: inline-flex; align-items: center; gap: .6rem;
-      background: #fff; color: #833ab4;
-      font-size: .8rem; font-weight: 800; letter-spacing: .1em;
-      text-transform: uppercase; padding: .85rem 1.75rem;
-      border-radius: 2px; transition: opacity .18s; white-space: nowrap;
+    .instagram-banner__title { grid-area: title; align-self: end;
+      font-size: clamp(.62rem, 1.1cqw, .8rem); font-weight: 700; letter-spacing: .2em;
+      text-transform: uppercase;
     }
-    .instagram-banner__cta:hover { opacity: .88; }
+    /* Botón con borde fino y sin fondo, para no tapar la foto */
+    .instagram-banner__cta { grid-area: cta;
+      display: inline-flex; align-items: center; justify-content: space-between;
+      gap: 1.25rem; min-width: clamp(160px, 19cqw, 230px);
+      padding: clamp(.5rem, 1cqw, .85rem) clamp(.7rem, 1.3cqw, 1.1rem);
+      border: 1px solid rgba(255,255,255,.75);
+      background: transparent; color: #fff;
+      font-size: clamp(.65rem, 1.1cqw, .8rem); font-weight: 800; letter-spacing: .14em;
+      text-transform: uppercase;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .instagram-banner__cta-label { display: inline-flex; align-items: center; gap: .8rem; }
+    .instagram-banner__cta .fa-instagram { font-size: 1.6em; }
+    .instagram-banner__arrow { flex-shrink: 0; transition: transform .2s ease; }
+    .instagram-banner:hover .instagram-banner__cta { border-color: #fff; background: rgba(255,255,255,.08); }
+    .instagram-banner:hover .instagram-banner__arrow { transform: translate(2px,-2px); }
+    .instagram-banner__user { grid-area: user; align-self: start;
+      font-size: clamp(.62rem, 1cqw, .72rem); font-weight: 400; letter-spacing: .16em;
+      opacity: .8;
+    }
+    @media (max-width: 640px) {
+      /* En celular el bloque queda arriba de la frase de la portada */
+      .instagram-banner::after {
+        background: linear-gradient(to top, rgba(0,0,0,.3) 0%, rgba(0,0,0,.6) 12%, rgba(0,0,0,.4) 30%, rgba(0,0,0,0) 48%);
+      }
+      .instagram-banner__bar { left: 0; right: 0; bottom: 11%; display: flex; flex-direction: column; gap: .75rem; align-items: center; text-align: center; padding: 0 1.25rem; }
+      .instagram-banner__title { font-size: .72rem; letter-spacing: .16em; }
+      .instagram-banner__cta { min-width: 230px; padding: .85rem 1.1rem; font-size: .8rem; }
+      .instagram-banner__user { font-size: .72rem; }
+      .instagram-banner__title, .instagram-banner__user { align-self: center; }
+      /* Orden en celular: frase, botón y usuario */
+      .instagram-banner__title { order: 1; }
+      .instagram-banner__cta { order: 2; }
+      .instagram-banner__user { order: 3; }
+    }
     .line-card {
       position: relative; overflow: hidden;
       background: var(--gray-bg);
@@ -907,7 +954,6 @@
     ═══════════════════════════════════════ */
     @media (max-width: 1024px) {
       .lines__grid { grid-template-columns: repeat(3, 1fr); }
-      .instagram-banner { flex-direction: column; }
       .chosen__grid { grid-template-columns: repeat(3, 1fr); }
       .chosen__grid--4 { grid-template-columns: repeat(2, 1fr); }
       .chosen__grid--5 { grid-template-columns: repeat(3, 1fr); }
@@ -973,6 +1019,16 @@
     }
     .local-section__desc { color: var(--gray-txt); font-size: .85rem; max-width: 560px; }
     .local-section__desc strong { color: var(--black); }
+    .local-lines {
+      list-style: none; display: flex; flex-wrap: wrap; gap: .5rem;
+      margin-top: .9rem;
+    }
+    .local-lines li {
+      display: inline-flex; align-items: center; gap: .45rem;
+      border: 1px solid var(--black); color: var(--black);
+      font-size: .75rem; font-weight: 800; letter-spacing: .1em;
+      text-transform: uppercase; padding: .45rem .9rem; border-radius: 2px;
+    }
     .local__gallery {
       display: flex;
       flex-wrap: wrap;
@@ -1270,10 +1326,16 @@
       <div class="local-section reveal" id="local">
         <div class="local-section__header">
           <span class="section-label">Av. Rafael Nuñez 4535 · Córdoba</span>
-          <h3 class="local-section__title">En el local también: Urbana · Rural · Aventura</h3>
+          <h3 class="local-section__title">En el local también vendemos la línea Urbana, Aventura y Rural</h3>
           <p class="local-section__desc">
-            Esta página es corporativa y mayorista, pero en el local encontrás <strong>toda la línea Pampero</strong> al detalle.
+            En nuestro local encontrás <strong>toda la línea Pampero</strong> al detalle,
+            además de la ropa de trabajo.
           </p>
+          <ul class="local-lines" aria-label="Líneas disponibles en el local">
+            <li><i class="fas fa-city" aria-hidden="true"></i> Urbana</li>
+            <li><i class="fas fa-mountain" aria-hidden="true"></i> Aventura</li>
+            <li><i class="fas fa-horse" aria-hidden="true"></i> Rural</li>
+          </ul>
         </div>
         <div class="local__gallery">
           <div class="local__thumb" onclick="openLocalLightbox('/img/local/local1.webp')"><img data-src="/img/local/local1-thumb.webp" alt="Local Pampero" width="88" height="88" /></div>
@@ -1289,18 +1351,30 @@
       </div>
 
       <!-- Instagram Banner -->
-      <div class="instagram-banner reveal">
-        <div class="instagram-banner__text">
-          <p><i class="fab fa-instagram"></i> &nbsp;Seguinos en Instagram</p>
-          <h3>@pamperocordobaoficial</h3>
-          <span>Todo lo urbano, aventura, industrial y rural — en un solo lugar.</span>
+      <a class="instagram-banner reveal"
+        href="https://www.instagram.com/pamperocordobaoficial"
+        target="_blank" rel="noopener"
+        aria-label="Temporada Pampero 27: ver más en nuestro Instagram @pamperocordobaoficial (se abre en una pestaña nueva)">
+        <picture>
+          <source media="(max-width: 640px)" srcset="/img/local/temporada27-cel.webp" width="700" height="918" />
+          <img class="instagram-banner__img"
+            src="/img/local/temporada27-1600.webp"
+            srcset="/img/local/temporada27-900.webp 900w, /img/local/temporada27-1600.webp 1600w"
+            sizes="(max-width: 1280px) 100vw, 1200px"
+            width="1600" height="733" loading="lazy"
+            alt="Temporada Pampero 27 — Lo que sigue: pareja con camisa a cuadros y remera tejida de la línea urbana" />
+        </picture>
+        <div class="instagram-banner__bar">
+          <p class="instagram-banner__title">Mirá más en nuestro Instagram</p>
+          <span class="instagram-banner__cta">
+            <span class="instagram-banner__cta-label">
+              <i class="fab fa-instagram" aria-hidden="true"></i> Ver Instagram
+            </span>
+            <svg class="instagram-banner__arrow" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
+          </span>
+          <span class="instagram-banner__user">@pamperocordobaoficial</span>
         </div>
-        <a class="instagram-banner__cta"
-          href="https://www.instagram.com/pamperocordobaoficial"
-          target="_blank" rel="noopener">
-          <i class="fab fa-instagram"></i> Ir al Instagram
-        </a>
-      </div>
+      </a>
       </div><!-- end catView -->
 
       <div id="prodView">
